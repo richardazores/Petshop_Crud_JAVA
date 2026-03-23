@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create New</title>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>SpringBoot CRUD </title>
+    <link crossorigin="anonymous" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" rel="stylesheet" th:href="@{https://pro.fontawesome.com/releases/v5.10.0/css/all.css}"/>
+    <link rel="stylesheet" th:href="@{https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/cosmo/bootstrap.min.css}"/>
+    <script th:src="@{https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js}"></script>
+    <script th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js}"></script>
+    <script th:src="@{cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js}"></script>
+</head>
+<body>
+
+<div class="wrapper" align="center">
+    <h1>Update New Pet</h1>
+    <div class="col-sm-4">
+        <form th:action="@{/saves}" th:object="${pets}" method="post">
+            <div align="left">
+                <div class="form-group">
+                    <label for="inputName">Name</label>
+                    <input th:field="*{name}" type="text" class="form-control" id="inputName" placeholder="Name" name="name" required/>
+                </div>
+                <div class="form-group">
+                    <label for="inputBreed">Breed</label>
+                    <input th:field="*{breed}" type="text" class="form-control" id="inputBreed" placeholder="Breed" name="breed" required/>
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <input type="radio" th:field="*{gender}" value="Male" /> Male
+                    <input type="radio" th:field="*{gender}" value="Female" /> Female
+                </div>
+                <div class="form-group">
+                    <label>Adopted</label>
+                    <input type="checkbox" th:field="*{adopted}" value="No"/>
+                </div>
+
+                <div class="text-right">
+                    <button type="submit" class="btn btn-success btn-lg rounded-pill">
+                        <i class="fa fa-pencil"></i> Update
+                    </button>
+                    <a th:href="@{/pet}" class="btn btn-info rounded-pill"> <i class="fa fa-list"></i> Back to Pet List</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

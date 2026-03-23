@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pet Store</title>
+    <!-- Link to the CSS file -->
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <!-- Link to the JavaScript file -->
+    <script th:src="@{/js/script.js}"></script>
+</head>
+<body>
+<header>
+    <h1>Pet Store</h1>
+    <nav>
+        <ul>
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a th:href="@{/employee}">New Employee</a></li>
+            <li><a th:href="@{/petlist}">Pet List</a></li>
+            <li><a th:href="@{/addpet}">Add Pet</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+    <section>
+        <h2>Welcome to Our Pet Store!</h2>
+        <p>We have a wide variety of pets and pet supplies to choose from.</p>
+        <button onclick="showMore()">Show More</button>
+        <p id="more-info">Some of our most popular pets include dogs, cats, birds, and fish. We also carry food, toys, and other supplies for your furry friends. Come visit us today!</p>
+    </section>
+    <section>
+        <h2>These are the pets available</h2>
+
+        <table th:if="${not #lists.isEmpty(pets)}">
+            <thead>
+            <tr>
+                <td>ID</td>
+                <td>Name</td>
+                <td>Breed</td>
+                <td>Gender</td>
+                <td>Status</td>
+                <td>Action</td>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each=" pet : ${pets}">
+                <td th:text="${pet.id}"></td>
+                <td th:text="${pet.name}"></td>
+                <td th:text="${pet.breed}"></td>
+                <td th:text="${pet.gender}"></td>
+                <td th:text="${pet.adopted }" ></td>
+                <td> <a th:href="@{'/deleted/' + ${pet.id}}" >Delete
+                </a></td>
+
+
+            </tr>
+            </tbody>
+        </table>
+
+        <p th:if="${#lists.isEmpty(pets)}">There is no pet in this store yet :(</p>
+    </section>
+</main>
+<footer>
+    <p>&copy; 2021 Pet Store</p>
+</footer>
+</body>
+</html>

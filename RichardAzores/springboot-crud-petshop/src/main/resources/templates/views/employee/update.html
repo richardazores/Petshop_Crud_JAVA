@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <include th:replace="views/components/metas :: metas"></include>
+    <!-- plugins:css -->
+    <link rel="stylesheet" th:href="@{../../assets/vendors/mdi/css/materialdesignicons.min.css}">
+    <link rel="stylesheet" th:href="@{../../assets/vendors/css/vendor.bundle.base.css}">
+    <link rel="stylesheet" th:href="@{../../assets/css/demo/style.css}">
+    <link rel="stylesheet" th:href="@{../../assets/css/font-awesome.min.css}">
+</head>
+<body>
+<script th:src="@{./assets/js/preloader.js}"></script>
+<div class="body-wrapper">
+    <div class="main-wrapper">
+        <div class="page-wrapper full-page-wrapper d-flex align-items-center justify-content-center">
+            <main class="auth-page">
+                <div class="mdc-layout-grid">
+                    <div class="mdc-layout-grid__inner">
+                        <div class="mdc-layout-grid__cell stretch-card mdc-layout-grid__cell--span-4-desktop mdc-layout-grid__cell--span-1-tablet"></div>
+                        <div class="mdc-layout-grid__cell stretch-card mdc-layout-grid__cell--span-4-desktop mdc-layout-grid__cell--span-6-tablet">
+                            <div class="mdc-card">
+                                <h4>Registration Form</h4>
+                                <form th:action="@{/save}" th:object="${employees}" method="POST">
+                                    <div class="mdc-layout-grid">
+                                        <div class="mdc-layout-grid__inner">
+
+                                            <div class="mdc-layout-grid__cell stretch-card mdc-layout-grid__cell--span-12-desktop">
+                                                <div class="mdc-text-field mdc-text-field--outlined">
+                                                    <input class="mdc-text-field__input" th:field="*{name}" id="textName">
+                                                    <div class="mdc-notched-outline">
+                                                        <div class="mdc-notched-outline__leading"></div>
+                                                        <div class="mdc-notched-outline__notch">
+                                                            <label for="textName" class="mdc-floating-label">Name</label>
+                                                        </div>
+                                                        <div class="mdc-notched-outline__trailing"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="mdc-layout-grid__cell stretch-card mdc-layout-grid__cell--span-12-desktop">
+                                                <div class="mdc-text-field mdc-text-field--outlined">
+                                                    <input class="mdc-text-field__input" th:field="*{role}" id="textRole">
+                                                    <div class="mdc-notched-outline">
+                                                        <div class="mdc-notched-outline__leading"></div>
+                                                        <div class="mdc-notched-outline__notch">
+                                                            <label for="textRole" class="mdc-floating-label">Roles</label>
+                                                        </div>
+                                                        <div class="mdc-notched-outline__trailing"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="mdc-layout-grid__cell stretch-card mdc-layout-grid__cell--span-6">
+                                                <button class="mdc-button mdc-button--raised w-100 filled-button--primary" type="submit"
+                                                        value="Submit">
+                                                    Update
+                                                </button>
+                                            </div>
+
+                                            <div class="mdc-layout-grid__cell stretch-card mdc-layout-grid__cell--span-6">
+                                                <button class="mdc-button mdc-button--raised w-100 filled-button--primary" type="reset"
+                                                        value="Reset">
+                                                    Reset
+                                                </button>
+                                            </div>
+
+                                            <div class="mdc-layout-grid__cell stretch-card mdc-layout-grid__cell--span-12">
+                                                <a href="/" class="mdc-button mdc-button--raised w-100 filled-button--primary">
+                                                    Back
+                                                </a>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="mdc-layout-grid__cell stretch-card mdc-layout-grid__cell--span-4-desktop mdc-layout-grid__cell--span-1-tablet"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>
+
+<include th:replace="views/components/scripts :: scripts"></include>
+</body>
+</html>
